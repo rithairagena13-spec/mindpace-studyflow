@@ -15,7 +15,7 @@ export default function App() {
       <div className="min-h-screen bg-[#F5F0F8]">
         <Sidebar />
 
-        <main className="ml-64 p-8">
+        <main className="ml-0 min-h-screen px-4 pb-8 pt-24 sm:px-6 lg:ml-64 lg:px-8 lg:pt-8">
           <Routes>
             <Route path="/" element={<Dashboard {...taskData} />} />
             <Route path="/tasks" element={<Tasks {...taskData} />} />
