@@ -1,6 +1,7 @@
 
 import { useState, useRef } from 'react'
 import { PlusIcon } from '@heroicons/react/24/outline'
+import toast from 'react-hot-toast'
 
 export default function AddTaskForm({ onAddTask }) {
   const titleRef = useRef(null)
@@ -15,6 +16,7 @@ export default function AddTaskForm({ onAddTask }) {
 
   function handleChange(event) {
     const { name, value } = event.target
+
     setFormData((previousData) => ({
       ...previousData,
       [name]: value,
@@ -36,6 +38,8 @@ export default function AddTaskForm({ onAddTask }) {
       description: formData.description.trim(),
     })
 
+    toast.success('Task added successfully!')
+
     setFormData({
       title: '',
       description: '',
@@ -43,6 +47,7 @@ export default function AddTaskForm({ onAddTask }) {
       priority: 'Medium',
       dueDate: '',
     })
+
     setError('')
     titleRef.current.focus()
   }

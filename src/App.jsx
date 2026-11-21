@@ -6,6 +6,7 @@ import Focus from './pages/Focus.jsx'
 import Settings from './pages/Settings.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import useTasks from './hooks/useTasks.js'
+import { Toaster } from 'react-hot-toast'
 
 export default function App() {
   const taskData = useTasks()
@@ -13,6 +14,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-[#F5F0F8]">
+        <Toaster position="top-right" />
         <Sidebar />
 
         <main className="ml-0 min-h-screen px-4 pb-8 pt-24 sm:px-6 lg:ml-64 lg:px-8 lg:pt-8">

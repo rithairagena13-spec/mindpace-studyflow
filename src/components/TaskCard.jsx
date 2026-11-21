@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { CheckIcon, TrashIcon, PencilSquareIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import toast from 'react-hot-toast'
 
 export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -36,6 +37,7 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
       description: editedTask.description.trim(),
     })
 
+    toast.success('Task updated successfully!')
     setError('')
     setIsEditing(false)
   }
@@ -53,6 +55,16 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
     setIsEditing(false)
   }
 
+  function handleToggle() {
+    onToggle(task.id)
+    toast.success(task.completed ? 'Task marked as pending.' : 'Task completed!')
+  }
+
+  function handleDelete() {
+    onDelete(task.id)
+    toast.success('Task deleted successfully!')
+  }
+
   if (isEditing) {
     return (
       <form onSubmit={handleSave} className="rounded-2xl border border-[#D8CBE5] bg-white p-5 shadow-sm">
@@ -60,7 +72,6 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <input name="title" value={editedTask.title} onChange={handleChange} placeholder="Task title" aria-label="Task title" className="rounded-xl border border-[#E8DFEF] px-4 py-3 text-sm outline-none focus:border-[#A995C7]" />
-
           <input name="description" value={editedTask.description} onChange={handleChange} placeholder="Description" aria-label="Task description" className="rounded-xl border border-[#E8DFEF] px-4 py-3 text-sm outline-none focus:border-[#A995C7]" />
 
           <select name="category" value={editedTask.category} onChange={handleChange} aria-label="Task category" className="rounded-xl border border-[#E8DFEF] bg-white px-4 py-3 text-sm">
@@ -83,11 +94,7 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
           <input type="date" name="dueDate" value={editedTask.dueDate} onChange={handleChange} aria-label="Task due date" className="rounded-xl border border-[#E8DFEF] px-4 py-3 text-sm" />
         </div>
 
-        {error && (
-          <p role="alert" className="mt-4 text-sm text-[#B84C4C]">
-            {error}
-          </p>
-        )}
+        {error && <p role="alert" className="mt-4 text-sm text-[#B84C4C]">{error}</p>}
 
         <div className="mt-5 flex justify-end gap-3">
           <button type="button" onClick={handleCancel} className="flex items-center gap-2 rounded-xl border border-[#E8DFEF] px-4 py-2 text-sm text-[#756781] hover:bg-[#F5F0F8]">
@@ -106,7 +113,7 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-[#E8DFEF] bg-white p-5 shadow-sm transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-4">
-        <button onClick={() => onToggle(task.id)} className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${task.completed ? 'border-[#A995C7] bg-[#A995C7] text-white' : 'border-[#CFC3DB] text-transparent hover:border-[#A995C7]'}`} aria-label={task.completed ? 'Mark task as pending' : 'Mark task as completed'}>
+        <button onClick={handleToggle} className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${task.completed ? 'border-[#A995C7] bg-[#A995C7] text-white' : 'border-[#CFC3DB] text-transparent hover:border-[#A995C7]'}`} aria-label={task.completed ? 'Mark task as pending' : 'Mark task as completed'}>
           <CheckIcon className="h-4 w-4" />
         </button>
 
@@ -128,7 +135,7 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
           Edit
         </button>
 
-        <button onClick={() => onDelete(task.id)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#B84C4C] transition hover:bg-[#FCE8E8]" aria-label={`Delete ${task.title}`}>
+        <button onClick={handleDelete} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#B84C4C] transition hover:bg-[#FCE8E8]" aria-label={`Delete ${task.title}`}>
           <TrashIcon className="h-4 w-4" />
           Delete
         </button>
