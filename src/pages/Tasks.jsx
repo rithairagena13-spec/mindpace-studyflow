@@ -4,7 +4,7 @@ import { MagnifyingGlassIcon, ClipboardDocumentListIcon } from '@heroicons/react
 import AddTaskForm from '../components/AddTaskForm.jsx'
 import TaskCard from '../components/TaskCard.jsx'
 
-export default function Tasks({ tasks, addTask, toggleTask, deleteTask }) {
+export default function Tasks({ tasks, addTask, toggleTask, deleteTask, updateTask }) {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All')
   const [sort, setSort] = useState('Newest')
@@ -77,7 +77,7 @@ export default function Tasks({ tasks, addTask, toggleTask, deleteTask }) {
       ) : (
         <div className="space-y-4">
           {filteredTasks.map((task) => (
-            <TaskCard key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} />
+            <TaskCard key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} onUpdate={updateTask} />
           ))}
         </div>
       )}
