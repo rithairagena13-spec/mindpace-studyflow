@@ -5,9 +5,11 @@ import Tasks from './pages/Tasks.jsx'
 import Focus from './pages/Focus.jsx'
 import Settings from './pages/Settings.jsx'
 import Sidebar from './components/Sidebar.jsx'
-import initialTasks from '../data/initialTasks.js'
+import useTasks from './hooks/useTasks.js'
 
 export default function App() {
+  const taskData = useTasks()
+
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-[#F5F0F8]">
@@ -15,8 +17,8 @@ export default function App() {
 
         <main className="ml-64 p-8">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/tasks" element={<Tasks />} />
+            <Route path="/" element={<Dashboard {...taskData} />} />
+            <Route path="/tasks" element={<Tasks {...taskData} />} />
             <Route path="/focus" element={<Focus />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
