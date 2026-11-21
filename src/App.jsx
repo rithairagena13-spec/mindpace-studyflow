@@ -5,6 +5,7 @@ import Tasks from './pages/Tasks.jsx'
 import Focus from './pages/Focus.jsx'
 import Settings from './pages/Settings.jsx'
 import Sidebar from './components/Sidebar.jsx'
+import initialTasks from '../data/initialTasks.js'
 
 export default function App() {
   return (
