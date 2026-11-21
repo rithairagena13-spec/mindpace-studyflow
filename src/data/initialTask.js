@@ -1,5 +1,5 @@
 
-const initialTasks = [
+export default [
   {
     id: 1,
     title: 'Prepare database revision notes',
@@ -73,5 +73,3 @@ const initialTasks = [
     completed: false,
   },
 ]
-
-export default initialTasks
