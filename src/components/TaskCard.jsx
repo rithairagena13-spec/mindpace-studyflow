@@ -4,6 +4,7 @@ import { CheckIcon, TrashIcon, PencilSquareIcon, XMarkIcon } from '@heroicons/re
 
 export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false)
+  const [error, setError] = useState('')
   const [editedTask, setEditedTask] = useState({
     title: task.title,
     description: task.description,
@@ -25,6 +26,7 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
     event.preventDefault()
 
     if (!editedTask.title.trim() || !editedTask.description.trim() || !editedTask.dueDate) {
+      setError('Please complete all fields before saving.')
       return
     }
 
@@ -34,6 +36,7 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
       description: editedTask.description.trim(),
     })
 
+    setError('')
     setIsEditing(false)
   }
 
@@ -46,6 +49,7 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
       dueDate: task.dueDate,
     })
 
+    setError('')
     setIsEditing(false)
   }
 
@@ -78,6 +82,12 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
 
           <input type="date" name="dueDate" value={editedTask.dueDate} onChange={handleChange} aria-label="Task due date" className="rounded-xl border border-[#E8DFEF] px-4 py-3 text-sm" />
         </div>
+
+        {error && (
+          <p role="alert" className="mt-4 text-sm text-[#B84C4C]">
+            {error}
+          </p>
+        )}
 
         <div className="mt-5 flex justify-end gap-3">
           <button type="button" onClick={handleCancel} className="flex items-center gap-2 rounded-xl border border-[#E8DFEF] px-4 py-2 text-sm text-[#756781] hover:bg-[#F5F0F8]">
