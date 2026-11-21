@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { MagnifyingGlassIcon, ClipboardDocumentListIcon } from '@heroicons/react/24/outline'
 import AddTaskForm from '../components/AddTaskForm.jsx'
 import TaskCard from '../components/TaskCard.jsx'
@@ -9,22 +9,26 @@ export default function Tasks({ tasks, addTask, toggleTask, deleteTask }) {
   const [filter, setFilter] = useState('All')
   const [sort, setSort] = useState('Newest')
 
-  const filteredTasks = tasks
-    .filter((task) => {
-      const matchesSearch = task.title.toLowerCase().includes(search.toLowerCase()) || task.description.toLowerCase().includes(search.toLowerCase())
-      const matchesFilter = filter === 'All' || (filter === 'Completed' && task.completed) || (filter === 'Pending' && !task.completed)
+  const filteredTasks = useMemo(() => {
+    return tasks
+      .filter((task) => {
+        const matchesSearch = task.title.toLowerCase().includes(search.toLowerCase()) || task.description.toLowerCase().includes(search.toLowerCase())
+        const matchesFilter = filter === 'All' || (filter === 'Completed' && task.completed) || (filter === 'Pending' && !task.completed)
 
-      return matchesSearch && matchesFilter
-    })
-    .sort((a, b) => {
-      if (sort === 'Newest') return b.id - a.id
-      if (sort === 'Oldest') return a.id - b.id
-      if (sort === 'Priority') {
-        const priorityOrder = { High: 1, Medium: 2, Low: 3 }
-        return priorityOrder[a.priority] - priorityOrder[b.priority]
-      }
-      return 0
-    })
+        return matchesSearch && matchesFilter
+      })
+      .sort((a, b) => {
+        if (sort === 'Newest') return b.id - a.id
+        if (sort === 'Oldest') return a.id - b.id
+
+        if (sort === 'Priority') {
+          const priorityOrder = { High: 1, Medium: 2, Low: 3 }
+          return priorityOrder[a.priority] - priorityOrder[b.priority]
+        }
+
+        return 0
+      })
+  }, [tasks, search, filter, sort])
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -40,13 +44,7 @@ export default function Tasks({ tasks, addTask, toggleTask, deleteTask }) {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
             <MagnifyingGlassIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#A995C7]" />
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search your tasks..."
-              className="w-full rounded-xl border border-[#E8DFEF] py-3 pl-12 pr-4 text-sm outline-none focus:border-[#A995C7]"
-            />
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your tasks..." className="w-full rounded-xl border border-[#E8DFEF] py-3 pl-12 pr-4 text-sm outline-none focus:border-[#A995C7]" />
           </div>
 
           <div className="flex flex-wrap gap-3">
