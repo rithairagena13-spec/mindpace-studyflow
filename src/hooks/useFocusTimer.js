@@ -6,20 +6,14 @@ export default function useFocusTimer(initialMinutes = 25) {
   const [isRunning, setIsRunning] = useState(false)
 
   useEffect(() => {
-    if (!isRunning) return
+    if (!isRunning || timeLeft === 0) return
 
     const timer = setInterval(() => {
       setTimeLeft((previousTime) => Math.max(previousTime - 1, 0))
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [isRunning])
-
-  useEffect(() => {
-    if (timeLeft === 0) {
-      setIsRunning(false)
-    }
-  }, [timeLeft])
+  }, [isRunning, timeLeft])
 
   function startTimer() {
     if (timeLeft > 0) {
