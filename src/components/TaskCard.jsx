@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { CheckIcon, TrashIcon, PencilSquareIcon, XMarkIcon } from '@heroicons/react/24/outline'
+import { CheckIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import toast from 'react-hot-toast'
 
 export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
@@ -16,7 +16,6 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
 
   function handleChange(event) {
     const { name, value } = event.target
-
     setEditedTask((previousTask) => ({
       ...previousTask,
       [name]: value,
@@ -50,7 +49,6 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
       priority: task.priority,
       dueDate: task.dueDate,
     })
-
     setError('')
     setIsEditing(false)
   }
@@ -111,34 +109,42 @@ export default function TaskCard({ task, onToggle, onDelete, onUpdate }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-[#E8DFEF] bg-white p-5 shadow-sm transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-start gap-4">
-        <button onClick={handleToggle} className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${task.completed ? 'border-[#A995C7] bg-[#A995C7] text-white' : 'border-[#CFC3DB] text-transparent hover:border-[#A995C7]'}`} aria-label={task.completed ? 'Mark task as pending' : 'Mark task as completed'}>
-          <CheckIcon className="h-4 w-4" />
+    <div className="flex flex-col gap-4 rounded-2xl border border-[#E8DFEF] bg-white p-10 shadow-sm transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-start gap-4">
+        <button
+          type="button"
+          onClick={handleToggle}
+          aria-label={task.completed ? 'Mark task as pending' : 'Mark task as completed'}
+          className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition ${task.completed ? 'border-[#A995C7] bg-[#A995C7] text-white' : 'border-[#B9A9CA] text-transparent hover:border-[#8064A5]'}`}
+        >
+          {task.completed && <CheckIcon className="h-3 w-3" />}
         </button>
 
-        <div>
-          <h3 className={`font-semibold ${task.completed ? 'text-[#9B91A5] line-through' : 'text-[#392B46]'}`}>{task.title}</h3>
-          <p className="mt-1 text-sm text-[#8B8195]">{task.description}</p>
+        <div className="min-w-0">
+          <h3 className={`font-semibold ${task.completed ? 'text-[#9B91A5] line-through' : 'text-[#392B46]'}`}>
+            {task.title}
+          </h3>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#F5F0F8] px-3 py-1 text-xs font-medium text-[#756781]">{task.category}</span>
-            <span className={`rounded-full px-3 py-1 text-xs font-medium ${task.priority === 'High' ? 'bg-[#FCE8E8] text-[#B84C4C]' : task.priority === 'Medium' ? 'bg-[#FFF2DA] text-[#A87527]' : 'bg-[#E6F3EC] text-[#347653]'}`}>{task.priority}</span>
-            <span className="text-xs text-[#8B8195]">Due {task.dueDate}</span>
-          </div>
+          <p className="mt-1 text-xs text-[#8B8195]">
+            {task.dueDate} <span className="mx-1">•</span> {task.priority} priority
+          </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 self-end sm:self-center">
-        <button onClick={() => setIsEditing(true)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#756781] transition hover:bg-[#F5F0F8] hover:text-[#392B46]" aria-label={`Edit ${task.title}`}>
-          <PencilSquareIcon className="h-4 w-4" />
-          Edit
-        </button>
+    <div className="flex w-28 shrink-0 flex-col items-start gap-2 sm:mr-20">
+        <span className="rounded-full bg-[#E9F4F1] px-3 py-1 text-xs font-semibold text-[#438778]">
+          {task.category}
+        </span>
 
-        <button onClick={handleDelete} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#B84C4C] transition hover:bg-[#FCE8E8]" aria-label={`Delete ${task.title}`}>
-          <TrashIcon className="h-4 w-4" />
-          Delete
-        </button>
+        <div className="flex items-center gap-3">
+          <button onClick={() => setIsEditing(true)} className="text-xs text-[#8B8195] transition hover:text-[#392B46]" aria-label={`Edit ${task.title}`}>
+            Edit
+          </button>
+
+          <button onClick={handleDelete} className="text-xs text-[#8B8195] transition hover:text-[#B84C4C]" aria-label={`Delete ${task.title}`}>
+            Delete
+          </button>
+        </div>
       </div>
     </div>
   )
